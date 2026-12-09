@@ -1,0 +1,14 @@
+{
+  "patient": {"name": "Eleanor Martinez", "age": 72, "address": "4821 N Damen Ave, Apt 2B, Chicago, IL 60625"},
+  "medicare": "Original Medicare (Part B) — no supplemental plan",
+  "equipment": "Standard manual wheelchair",
+  "pcp": {"name": "Dr. Sarah Chen", "practice": "Sunrise Family Medicine, Chicago IL", "phone": "(312) 555-0198"},
+  "status": "PCP visit completed 3 days ago, verbal order noted in chart, written order not yet submitted",
+  "suppliers": "None contacted yet",
+  "synthetic": {
+    "label": "SYNTHETIC: not in the brief; fabricated for this prototype (spec O8). Not a real person's data.",
+    "dob": "1954-03-17",
+    "mbi": "7RX2DM4PK58",
+    "pcp_npi": "1234567893"
+  }
+}

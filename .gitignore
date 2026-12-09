@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+var/
+evals/reports/
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+.hypothesis/
+.coverage
+*.egg-info/
+.import_linter_cache/
+.claude/settings.local.json

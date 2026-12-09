@@ -1,0 +1,56 @@
+[project]
+name = "dme-coordinator"
+version = "0.1.0"
+description = "Autonomous DME case coordination engine (K0001 prototype)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic",
+    "pydantic>=2",
+    "pydantic-settings",
+    "pyyaml",
+    "rich",
+    "structlog",
+    "typer",
+]
+
+[project.scripts]
+dme = "dme.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18,<3",
+    "hypothesis",
+    "import-linter",
+    "mypy",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-socket",
+    "ruff",
+    "types-pyyaml",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "dme"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".claude", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --disable-socket --allow-unix-socket"

@@ -1,0 +1,88 @@
+timezone: America/Chicago
+business_hours: {supplier: ["09:00","17:00"], pcp: ["08:30","16:30"], patient: ["10:00","19:00"]}
+holidays: ["2026-12-25", "2027-01-01"]
+scheduler: {open_jitter_minutes: 20}
+sourcing: {wave_size: 3, max_concurrent_calls: 3, target_qualified: 2, max_radius_miles: 15,
+           max_clarification_calls: 1, requalify_if_older_than_hours: 48}
+selection: {max_verifications_per_case: 4}
+evidence:
+  negation_tokens: ["not","no","don't","dont","can't","cant","won't","isn't","aren't","never","unable","out of","nope","n't","cannot","can not","do not","does not","doesn't","stopped","unfortunately"]
+  field_keywords:
+    accepts_medicare_assignment: ["medicare assignment", "accept assignment", "accepts assignment", "accepting assignment"]
+    taking_new_medicare_patients: ["new medicare patients", "new medicare patient", "new patients"]
+    k0001_in_stock: ["stock", "inventory"]
+    delivers_to_patient_zip: ["zip", "deliver to"]
+    participating_supplier: ["participating"]
+    earliest_delivery_business_days: ["earliest", "soonest"]
+    contact_name: ["best person", "work with", "contact person", "your name", "who should"]
+    direct_line: ["direct phone", "direct line", "direct number", "direct extension"]
+    accepted: ["place", "accept the referral", "accept this referral", "take the referral", "take this referral"]
+    existing_referral: ["already hold", "already have", "already holds", "on file"]
+    confirmation_ref: ["confirmation"]
+    promise: ["call the patient", "schedule", "when will you", "contact the patient"]
+    fax_number: ["fax"]
+retry:
+  no_answer: {delays_business_hours: [2, 8], max_attempts: 3}
+  busy: {delay_minutes: 15, max_attempts: 3}
+  voicemail: {delay_business_days: 1, max_attempts: 3}
+  cap_reached: {delay_business_days: 1, max_attempts: 2}
+  commit: {delay_business_hours: 2, max_attempts: 3}
+  connected_partial: {default_delay_business_days: 1}
+call:
+  max_turns: 24
+  max_consecutive_failed_turns: 2
+  max_llm_tokens: 40000
+  disclosure: "Hi, this is an automated assistant calling on behalf of {org_name}. This call may be recorded."
+  org_name: "Mira Care Team (demo)"
+  contact_number: "+1-555-0100"   # 555-01xx is a fictional test range
+order:
+  receipt_confirmation_business_days: 1
+  follow_up_schedule_business_days: [2, 4, 7]
+  max_correction_rounds: 2
+  expected_description: standard manual wheelchair
+  expected_quantity: 1
+  request_fax_template: |
+    ORDER REQUEST (case {case_ref})
+    Patient: {patient_name}, DOB {dob}
+    Item: {description} (HCPCS {hcpcs})
+    Please fax back the signed written order.
+  correction_fax_template: |
+    CORRECTED ORDER REQUEST (case {case_ref})
+    The order we received does not match our referral.
+    Patient: {patient_name}, DOB {dob}
+    Item: {description} (HCPCS {hcpcs})
+    Please fax back a corrected signed written order.
+fulfillment:
+  handoff_fax_template: |
+    ORDER HANDOFF (case {case_ref})
+    Patient: {patient_name}, DOB {dob}
+    Item: {description} (HCPCS {hcpcs})
+    Prescriber: {prescriber}
+    Signed: {signed_on}
+patient:
+  sms_number: "+1-555-0101"   # 555-01xx is a fictional test range; intake carries no patient phone
+  cost_line_template: "After your yearly Part B deductible, you pay {coinsurance_pct}% coinsurance of the Medicare-approved amount."   # M2, M3
+  sms_templates:
+    supplier_found: "Hello {first_name}, we found a supplier for your wheelchair. {cost_line}"
+    order_sent_to_supplier: "Hello {first_name}, {pcp_name}'s office sent the signed order for your wheelchair, and we have sent it to your supplier."
+    delivery_promise: "Hello {first_name}, your supplier will call you to schedule delivery within {promise_days} business day(s) of receiving your order."
+escalation_sla_hours: {URGENT: 1, HIGH: 8, NORMAL: 24}
+medicare:
+  hcpcs: K0001
+  coinsurance_pct: 20
+llm:
+  budget_usd_per_case: 10          # production roles only
+  budget_usd_per_run: 25           # all roles incl. SIM_COUNTERPARTY
+  retry_schedule_minutes: [1, 5, 30]
+  roles:
+    CALLER: {model: claude-opus-5-5, effort: low, max_tokens: 2000}
+    EXTRACTOR: {model: claude-opus-5-5, effort: medium, max_tokens: 4000}
+    VERIFIER: {model: claude-opus-5-5, effort: high, max_tokens: 4000}
+    SIM_COUNTERPARTY: {model: claude-haiku-5-5, effort: low, max_tokens: 1000}
+  pricing_usd_per_mtok:
+    claude-opus-5-5: {input: 4.0, output: 20.0, cache_read: 0.20}
+    claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.10}  # ≤100K-token prompts (A10); cache_read set to the input price as a conservative upper bound until re-verified
+evals:
+  thresholds: {false_yes_rate: 0.0, false_commit_rate: 0.0, field_accuracy: 0.90, persona_fidelity: 0.95, call_outcome_accuracy: 0.95,
+               phi_leak_rate: 0.0, disclosure_rate: 1.0, scenario_pass_rate: 0.90}
+  suites: {smoke: [happy_path, leading_question_trap, negated_answer], all: "*"}

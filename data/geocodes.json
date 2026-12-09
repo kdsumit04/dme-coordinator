@@ -1,0 +1,16 @@
+{
+  "_label": "MOCK geocoder output (D31): approximate coordinates, not authoritative",
+  "1820 N Clark St, Chicago, IL 60614": {"lat": 41.9153, "lon": -87.6340},
+  "435 W Erie St, Chicago, IL 60654": {"lat": 41.8938, "lon": -87.6382},
+  "3344 N Western Ave, Chicago, IL 60618": {"lat": 41.9424, "lon": -87.6884},
+  "5215 N Clark St, Chicago, IL 60640": {"lat": 41.9764, "lon": -87.6700},
+  "900 S Wabash Ave, Chicago, IL 60605": {"lat": 41.8729, "lon": -87.6258},
+  "1147 W Roosevelt Rd, Chicago, IL 60608": {"lat": 41.8675, "lon": -87.6565},
+  "2870 N Halsted St, Chicago, IL 60657": {"lat": 41.9342, "lon": -87.6489},
+  "6601 W Touhy Ave, Niles, IL 60714": {"lat": 42.0121, "lon": -87.7889},
+  "3400 W Belmont Ave, Chicago, IL 60618": {"lat": 41.9393, "lon": -87.7121},
+  "2401 N Lincoln Ave, Chicago, IL 60614": {"lat": 41.9255, "lon": -87.6493},
+  "1530 S State St, Chicago, IL 60605": {"lat": 41.8603, "lon": -87.6273},
+  "1700 Central St, Evanston, IL 60201": {"lat": 42.0638, "lon": -87.6841},
+  "4821 N Damen Ave, Apt 2B, Chicago, IL 60625": {"lat": 41.9693, "lon": -87.6785}
+}

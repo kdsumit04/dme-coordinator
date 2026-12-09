@@ -1,0 +1,60 @@
+[importlinter]
+root_packages =
+    dme
+    evals
+include_external_packages = True
+
+[importlinter:contract:f1-pure-core-excludes-sim-and-evals]
+name = F1: everything except dme.cli and dme.adapters.sim never imports dme.adapters.sim or evals
+type = forbidden
+source_modules =
+    dme.domain
+    dme.policy
+    dme.engine
+    dme.agents
+    dme.store
+    dme.ports
+    dme.llm
+    dme.obs
+    dme.adapters.files
+    dme.config
+    dme.errors
+forbidden_modules =
+    dme.adapters.sim
+    evals
+
+[importlinter:contract:f1-only-llm-imports-anthropic]
+name = F1: only dme.llm imports anthropic
+type = forbidden
+source_modules =
+    dme
+forbidden_modules =
+    anthropic
+ignore_imports =
+    dme.llm.** -> anthropic
+
+[importlinter:contract:domain-and-policy-are-pure]
+name = Purity: domain and policy import no I/O, clock, randomness, store or engine
+type = forbidden
+source_modules =
+    dme.domain
+    dme.policy
+forbidden_modules =
+    os
+    fcntl
+    structlog
+    logging
+    random
+    uuid
+    time
+    pathlib
+    socket
+    subprocess
+    httpx
+    httpx2
+    secrets
+    asyncio
+    threading
+    dme.store
+    dme.engine
+allow_indirect_imports = True

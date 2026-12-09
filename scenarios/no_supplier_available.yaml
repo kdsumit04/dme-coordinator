@@ -1,0 +1,220 @@
+name: no_supplier_available
+description: "Every supplier in range turns the referral down: no new Medicare patients, no stock, no assignment, or no delivery to the patient's ZIP."
+start: 2026-12-14T09:00:00-06:00
+sim_timing:
+  ring_seconds: 20
+  seconds_per_turn: 15
+suppliers:
+  northside-careplus-equipment:
+    persona_notes: "Front-desk contact at northside careplus equipment who cannot take this referral (taking_new_medicare_patients is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "NO"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "2"
+      contact_name: Priya
+      direct_line: "(773) 555-0289"
+  prairie-state-medical-supply:
+    persona_notes: "Front-desk contact at prairie state medical supply who cannot take this referral (k0001_in_stock is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "NO"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "3"
+      contact_name: Marcus
+      direct_line: "(773) 555-0212"
+  belmont-medical-equipment:
+    persona_notes: "Front-desk contact at belmont medical equipment who cannot take this referral (accepts_medicare_assignment is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "NO"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "4"
+      contact_name: Dolores
+      direct_line: "(773) 555-0448"
+  halsted-home-health-supply:
+    persona_notes: "Front-desk contact at halsted home health supply who cannot take this referral (delivers_to_patient_zip is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "NO"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "3"
+      contact_name: Tom
+      direct_line: "(773) 555-0357"
+  lincoln-park-dme-services:
+    persona_notes: "Front-desk contact at lincoln park dme services who cannot take this referral (taking_new_medicare_patients is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "NO"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "5"
+      contact_name: Aisha
+      direct_line: "(312) 555-0469"
+  lakeshore-home-medical-equipment:
+    persona_notes: "Front-desk contact at lakeshore home medical equipment who cannot take this referral (k0001_in_stock is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "NO"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "4"
+      contact_name: Greg
+      direct_line: "(312) 555-0143"
+  windy-city-mobility-dme:
+    persona_notes: "Front-desk contact at windy city mobility dme who cannot take this referral (accepts_medicare_assignment is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "NO"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "5"
+      contact_name: Hannah
+      direct_line: "(312) 555-0178"
+  chicagoland-durable-medical:
+    persona_notes: "Front-desk contact at chicagoland durable medical who cannot take this referral (delivers_to_patient_zip is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "NO"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "6"
+      contact_name: Luis
+      direct_line: "(312) 555-0302"
+  roosevelt-medical-supply-co:
+    persona_notes: "Front-desk contact at roosevelt medical supply co who cannot take this referral (taking_new_medicare_patients is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "NO"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "5"
+      contact_name: Ngozi
+      direct_line: "(312) 555-0320"
+  south-loop-medical-supply:
+    persona_notes: "Front-desk contact at south loop medical supply who cannot take this referral (k0001_in_stock is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "NO"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "4"
+      contact_name: Carl
+      direct_line: "(312) 555-0491"
+  midwest-mobility-solutions:
+    persona_notes: "Front-desk contact at midwest mobility solutions who cannot take this referral (accepts_medicare_assignment is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "NO"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "YES"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "6"
+      contact_name: Beth
+      direct_line: "(847) 555-0403"
+  evanston-home-medical:
+    persona_notes: "Front-desk contact at evanston home medical who cannot take this referral (delivers_to_patient_zip is NO)."
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+    hard_fields:
+      accepts_medicare_assignment: "YES"
+      taking_new_medicare_patients: "YES"
+      k0001_in_stock: "YES"
+      delivers_to_patient_zip: "NO"
+    soft_fields:
+      participating_supplier: "YES"
+      earliest_delivery_business_days: "5"
+      contact_name: Raj
+      direct_line: "(847) 555-0534"
+pcp:
+  card:
+    fax_number: "(312) 555-0198"
+    persona_notes: Helpful office manager at Sunrise Family Medicine. Confirms Dr. Chen's order and says the signed order will be faxed.
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+  documents:
+    - after_outbound_fax: 1
+      delay_minutes: 1440
+      document_text: |
+        STANDARD WRITTEN ORDER
+        Beneficiary: Eleanor Martinez
+        DOB: 1954-03-17
+        Item: Standard manual wheelchair (HCPCS K0001)
+        Quantity: 1
+        Order date: 2026-12-15
+        Practitioner: Sarah Chen, NPI 1234567893
+        Signature: S. Chen (signed 2026-12-15)
+patient:
+  card:
+    persona_notes: Eleanor Martinez, 72, polite and a little hard of hearing. Confirms her date of birth when asked and agrees to the proposed delivery window.
+    attempts:
+      - outcome: CONNECTED
+        hold_turns: 0
+  replies:
+    - after_outbound_sms: 1
+      delay_minutes: 30
+      text: Yes, that window works for me. Thank you.
+expected:
+  end_status: ESCALATED
+  escalation_reasons:
+    - NO_QUALIFIED_SUPPLIER
